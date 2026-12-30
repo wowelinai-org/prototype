@@ -357,8 +357,42 @@ footer .row {
   font-size: clamp(46px, 5vw, 80px);
   max-width: 20ch;
 }
-.sub .lead {
-  max-width: 65ch;
+/* Public page introductions and long-form sections share a wider measure. */
+.sub > .lead,
+section.wrap > .lead {
+  max-width: 94ch;
+  text-wrap: pretty;
+}
+.sub > .item > p {
+  max-width: 108ch;
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.6;
+  white-space: normal;
+  text-wrap: pretty;
+  margin: 12px 0 0;
+}
+.sub > .item > .btn,
+.sub > .btn {
+  display: inline-flex;
+  max-width: 100%;
+  flex-wrap: nowrap;
+  vertical-align: middle;
+  margin: 16px 8px 0 0;
+}
+.sub > .item > .btn + .btn {
+  margin-right: 0;
+}
+.sub .archive-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  min-height: 32px;
+}
+.archive-link svg {
+  width: 18px;
+}
+.sub > .lead {
   margin-bottom: 36px;
 }
 .tag {
@@ -643,7 +677,7 @@ form {
   letter-spacing: 0.7px;
 }
 .chapter {
-  margin: 56px 0 14px;
+  margin: 48px 0 10px;
   font-size: clamp(29px, 3vw, 42px);
 }
 .partner {
@@ -678,6 +712,47 @@ dialog.wide {
 summary {
   cursor: pointer;
   font-size: 18px;
+}
+
+/* Keep the research summary aligned with the first two portfolio cards. */
+.research-intro {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas: "title title action" "summary summary .";
+  align-items: center;
+  gap: 16px 20px;
+  margin: 16px 0 30px;
+}
+.research-intro h2 {
+  grid-area: title;
+  margin: 0;
+}
+.research-intro .lead {
+  grid-area: summary;
+  margin: 0;
+  max-width: 74ch;
+  text-wrap: pretty;
+}
+.research-intro .btn {
+  grid-area: action;
+  justify-self: end;
+  flex-wrap: nowrap;
+}
+@media (max-width: 1020px) {
+  .research-intro {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "title action" "summary summary";
+  }
+}
+@media (max-width: 750px) {
+  .research-intro {
+    grid-template-columns: 1fr;
+    grid-template-areas: "title" "summary" "action";
+    margin-bottom: 24px;
+  }
+  .research-intro .btn {
+    justify-self: start;
+  }
 }
 </style>
   <body>
@@ -930,7 +1005,7 @@ function extended(k) {
           item(
             "An International Women’s Day conversation",
             "A presentation at a British Doctors of Tamil Origin conference brought together 17 early-career medical professionals. They completed 16 first-phase clinical AI projects. Abstracts were accepted at King’s College London, the Women in Oncology Global AI Summit and the APNA NHS AI Summit.",
-            btn("learn", "See the conference archive"),
+            link("learn", "See the conference archive" + arrow, "text archive-link"),
           ) +
           item(
             "What guides the work",
@@ -1338,7 +1413,7 @@ const programmes = () =>
   );
 function home() {
   return `<div class="hero">${nav()}<div class="wrap stage"><div class="intro"><div class="label">Clinician-led research & innovation</div><h1>Advancing<br><em>women’s health</em><br>with AI.</h1><p>We bring clinicians, engineers and students together to make preventive care more accessible to women across communities.</p><div class="row">${btn("research", "Explore research", "primary")}${link("programmes", "Join the 2027 cohort ↗", "btn")}</div></div><div class="art"><canvas data-v="0" id="flower" aria-label="Animated abstract flower made of fine particle streams"></canvas></div><div class="caption">Fig. 01 &nbsp; / &nbsp; Neural bloom <button class="circle" id="pause" aria-label="Pause animation" onclick="toggleArt()">Ⅱ</button></div></div></div>
-<section class="wrap"><div class="label">Research portfolio</div><div class="bar"><h2>Our research areas</h2>${btn("research", "View all 16 areas", "small")}</div><p class="lead">Language barriers, misinformation and confusing pathways can put screening and postnatal care out of reach. Our research starts with women whose experiences are often missing from health data, particularly those from minority ethnic groups and lower-income households.</p>${plates()}</section>
+<section class="wrap"><div class="label">Research portfolio</div><div class="research-intro"><h2>Our research areas</h2><p class="lead">Language barriers, misinformation and confusing pathways can put screening and postnatal care out of reach. Our research starts with women whose experiences are often missing from health data, particularly those from minority ethnic groups and lower-income households.</p>${link("research","View all 16 areas"+arrow.replace("<svg ",'<svg aria-hidden="true" focusable="false" '),"btn small")}</div>${plates()}</section>
 <div class="band"><section class="wrap"><div class="label">AI innovation programme</div><h2>From clinical questions to prototypes</h2>${programmes()}</section></div>
 <section class="wrap"><div class="label">Our community</div><h2>Founded by three NHS doctors</h2>${people()}<p class="lead">Our first cohort of 17 medical professionals explored 16 areas of preventive care, starting with health inequalities in Croydon.</p>${grid([card("Meet the team", "Our founders, researchers and partners.", "about"), card("Research in public", "Conference posters, talks and our AI course.", "learn"), card("Work with us", "Partner, volunteer or advise a project.", "join")])}</section>${footer}`;
 }
